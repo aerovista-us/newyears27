@@ -5,14 +5,16 @@ The public GitHub Pages experience is static. No listener file uploads, API cred
 ## Recordings
 
 Place authorized final MP3 recordings in the repository root, using these exact names:
-- Last Boot of 2026.mp3
-- Look What We Built.mp3
+- LAST BOOT OF 2026.mp3
+- Where the Pavement Ends.mp3
 - BEAUTIFUL MALFUNCTION.mp3
-- No Permission to Dream.mp3
+- NO PERMISSION TO DREAM.mp3
 - Eleven Fifty Nine.mp3
 - Midnight Reboot.mp3
 - 27 Dot Exe.mp3
 - See You on the Other Side.mp3
+
+Radio countdown recordings (`EchoVerse Radio countdown.mp3` and `EchoVerse Radio countdown w music.mp3`) are separate broadcast assets, not part of the eight-track album sequence.
 
 The client checks each published asset with a HEAD request and only enables playback when a plausible audio response is available. Missing files remain coming soon; a release file name is not proof of a successful decode. Test each recording on the live site after publishing. All eight cover files are already referenced in the album manifest.
 
