@@ -61,3 +61,7 @@ The PRODUCTS array in index.html is a presentation catalog, not a payment proces
 - Acceptance: save album, cancel midway then resume, reload offline, play/seek/skip saved tracks, reconnect, remove saved tracks while paused, and verify no audio interruption on chapter preview. Test on Chrome Android and Safari/iOS Home Screen separately.
 
 - V3.1 hardening: download using verified bounded ranges (or validated full-body response), isolate download requests from streaming cache, preserve completed tracks and continue past individual failures; report per-track cause and quota exhaustion. Exact sizes match the release manifest; update them when replacing recordings.
+
+## V3.2 — Track 09 / New Year's Echo 2027
+- The original eight tracks retain order, IDs, filenames and cache keys. The ninth track, New Year's Echo 2027 (BYTE × TIMBR), uses the uploaded `Let the Whole World Echo (2).mp3` (6,952,346 bytes) and `file_000000004e2892a7a406a865e89c9980.png` artwork. No assets renamed or re-encoded.
+- Playlist, chapter preview, media session metadata, track counts, download progress and exact recording sizes updated. Full album is approximately 61.2 MB. Service-worker shell version v3-2 includes the ninth artwork and recording allowlist; device-local recording cache is preserved. Installed apps should accept the update while paused to enable the ninth track offline.
