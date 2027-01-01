@@ -49,3 +49,8 @@ The PRODUCTS array in index.html is a presentation catalog, not a payment proces
 - Scoped manifest with standalone launch into the listening room, branded icons and shortcuts; platform-aware installation dialog, native browser prompt when available, manual Safari Home Screen guide otherwise. No account or notification permission required.
 - Service worker caches only the app shell and essential branding/hero artwork, uses network-first updates and leaves MP3, byte-range, HEAD availability checks and external requests untouched. Music requires a connection; offline app availability does not imply offline audio. Do not force-reload a live listening session for updates.
 - Verify manifest and icon fetch, worker install/activation and scoped navigation, native Chrome install, iPhone Safari Add to Home Screen and standalone launch; confirm track seeking and lock-screen background playback on real devices. Increment cache version for shell changes.
+
+## PWA mobile experience — January 1, 2027
+- Responsive fixed playback/navigation dock on phones, linked to the existing native audio element (no second player). Standalone and mobile browser layouts retain safe-area spacing and accessible controls. Installation hides redundant entry points in app mode.
+- The service worker now opportunistically caches requested chapter artwork, not audio. A waiting worker presents an optional update action; it never automatically reloads an active playback session. The update button is disabled while playing.
+- Verify responsive layout, dock play/pause and skip, active section, track progress, standalone safe areas, update behavior and real-device screen-off listening. Do not confuse app-shell/offline cover access with downloaded recordings.

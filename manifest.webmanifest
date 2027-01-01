@@ -41,19 +41,34 @@
       "icons": [
         {
           "src": "branding/favicon-192.png",
-          "sizes": "192x192"
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
     {
       "name": "Album chapters",
       "short_name": "Chapters",
-      "url": "./#chapters"
+      "url": "./#chapters",
+      "icons": [
+        {
+          "src": "branding/favicon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Merchandise",
       "short_name": "Store",
-      "url": "./#store"
+      "url": "./#store",
+      "icons": [
+        {
+          "src": "branding/favicon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

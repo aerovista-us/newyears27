@@ -21,6 +21,20 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent
 native.addEventListener('click',async()=>{if(!promptEvent||busy)return;const p=promptEvent;promptEvent=null;busy=true;native.disabled=true;try{await p.prompt();const choice=await p.userChoice;if(choice.outcome==='accepted'){installed=true;status.textContent='Installation requested. Open EchoVerse from your device.';sync()}else{status.textContent='Installation canceled. You can install whenever you are ready.'}}catch{status.textContent='Use your browser’s install menu to continue.'}finally{busy=false;guide()}});
 window.addEventListener('appinstalled',()=>{installed=true;promptEvent=null;status.textContent='EchoVerse is installed. Open it from your device.';sync();if(dialog.open)dialog.close()});
 display.addEventListener?.('change',sync);window.addEventListener('pageshow',sync);sync();
+const dockLinks=[...document.querySelectorAll('[data-dock]')];
+let navFrame=0;
+function highlight(){navFrame=0;const line=document.querySelector('.top').getBoundingClientRect().bottom+90;let active='listen';for(const id of ['listen','chapters','store'])if($(id).getBoundingClientRect().top<=line)active=id;for(const a of dockLinks){if(a.dataset.dock===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
+function requestHighlight(){if(!navFrame)navFrame=requestAnimationFrame(highlight)}
+window.addEventListener('scroll',requestHighlight,{passive:true});window.addEventListener('resize',requestHighlight,{passive:true});window.addEventListener('hashchange',requestHighlight);requestHighlight();
 function connection(){$('offlineNotice').hidden=navigator.onLine}window.addEventListener('online',connection);window.addEventListener('offline',connection);connection();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(e=>console.warn('EchoVerse app shell unavailable',e))}
+// Updates are opt-in, and must never reload an active listening session.
+if('serviceWorker' in navigator){
+const card=$('updateCard'),note=$('updateNote'),update=$('updateNow'),audio=$('audio');let registration,requested=false,activated=false;
+function updateUI(){const waiting=registration?.waiting;card.hidden=!waiting&&!requested;update.disabled=!waiting||requested||!audio.paused;note.textContent=requested?'Applying update when playback is paused…':audio.paused?'Tap to refresh the app. Your track position is saved.':'Pause playback before updating.'}
+function maybeReload(){if(requested&&activated&&audio.paused)location.reload()}
+for(const event of ['play','pause','ended'])audio.addEventListener(event,()=>{updateUI();maybeReload()});
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(requested){activated=true;maybeReload()}});
+update.addEventListener('click',()=>{if(!registration?.waiting||!audio.paused||requested)return;requested=true;updateUI();registration.waiting.postMessage({type:'ACTIVATE_UPDATE'})});
+navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{registration=reg;updateUI();reg.addEventListener('updatefound',()=>{const w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')updateUI()})});}).catch(e=>console.warn('EchoVerse app shell unavailable',e));
+}
 })();
