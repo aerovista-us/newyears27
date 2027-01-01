@@ -1,6 +1,6 @@
 'use strict';
 // Shell and chapter art are cached separately from explicitly saved recordings. Unsaved audio and checkout remain network requests.
-const CACHE='echoverse-newyears27-shell-v3';
+const CACHE='echoverse-newyears27-shell-v3-1';
 const root=new URL('./',self.registration.scope);
 const DOWNLOAD_CACHE='echoverse-newyears27-recordings-v1';
 const recordings=new Set(["27 Dot Exe.mp3","BEAUTIFUL MALFUNCTION.mp3","Eleven Fifty Nine.mp3","LAST BOOT OF 2026.mp3","Midnight Reboot.mp3","NO PERMISSION TO DREAM.mp3","See You on the Other Side.mp3","Where the Pavement Ends.mp3"].map(file=>new URL(encodeURIComponent(file),root).pathname));
