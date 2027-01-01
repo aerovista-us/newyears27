@@ -1,0 +1,30 @@
+# Midnight Reboot — release operations
+
+The public GitHub Pages experience is static. No listener file uploads, API credentials, payment collection, or local music generation are present.
+
+## Recordings
+
+Place authorized final MP3 recordings in the repository root, using these exact names:
+- Last Boot of 2026.mp3
+- Look What We Built.mp3
+- Beautiful Malfunction.mp3
+- No Permission to Dream.mp3
+- 11 59.mp3
+- Midnight Reboot.mp3
+- 27 Dot Exe.mp3
+- See You on the Other Side.mp3
+
+The client checks each published asset with a HEAD request and only enables playback when a plausible audio response is available. Missing files remain coming soon; a release file name is not proof of a successful decode. Test each recording on the live site after publishing. All eight cover files are already referenced in the album manifest.
+
+## Commerce activation
+
+The PRODUCTS array in index.html is a presentation catalog, not a payment processor. Checkout is off by default. Once product scope, pricing, provider, fulfillment, tax, return/refund policy and authorized HTTPS checkout destinations are approved, configure the appropriate product checkout links. Secure download fulfillment must happen through a server-side service or merchant checkout, not a public Pages asset or client-side flag. Do not embed API secrets. Review checkout, cancellation, receipts and fulfillment end-to-end in staging before enabling public purchase links.
+
+## Acceptance
+
+- Verify all eight cover images and album cover render.
+- Verify each MP3 has valid duration, plays audibly, seeks, and advances when ended.
+- Verify spectrum, orbit and waveform respond to decoded audio in a supported browser.
+- Verify mobile layout, keyboard controls and missing-recording handling.
+- Verify store buttons remain disabled until merchant checkout is approved.
+- Keep the prior Git commit available for rollback.
