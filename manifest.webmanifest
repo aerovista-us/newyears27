@@ -1,0 +1,59 @@
+{
+  "id": "./",
+  "name": "EchoVerse Audio — Midnight Reboot 2027",
+  "short_name": "EchoVerse",
+  "description": "Eight chapters. One wild night. EchoVerse Audio’s New Year listening room.",
+  "lang": "en",
+  "start_url": "./#listen",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090910",
+  "theme_color": "#100e18",
+  "categories": [
+    "music",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "branding/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "branding/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "branding/app-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Listening room",
+      "short_name": "Listen",
+      "url": "./#listen",
+      "icons": [
+        {
+          "src": "branding/favicon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Album chapters",
+      "short_name": "Chapters",
+      "url": "./#chapters"
+    },
+    {
+      "name": "Merchandise",
+      "short_name": "Store",
+      "url": "./#store"
+    }
+  ]
+}
