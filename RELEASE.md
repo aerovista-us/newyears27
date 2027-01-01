@@ -30,3 +30,12 @@ The PRODUCTS array in index.html is a presentation catalog, not a payment proces
 - Verify mobile layout, keyboard controls and missing-recording handling.
 - Verify store buttons remain disabled until merchant checkout is approved.
 - Keep the prior Git commit available for rollback.
+
+## New Year release catalog — December 31, 2026
+
+- Eight album tracks and eight chapter covers have exact repository asset matches.
+- Five apparel listings, each with its corresponding product mockup; 35 size/price variants. Enter the Sound Universe is omitted from this website pending a product photo. This does not change the Square catalog.
+- All three planned digital/collector products remain previews; merchant checkout remains disabled throughout the site until verified destinations and fulfillment are approved.
+- The favicon suite and 1200 × 630 social preview are published under `branding/`.
+- Radio countdown assets remain separate from album playback.
+- Repository asset checks and JavaScript parse checks passed; actual browser playback and social platform cache behavior require live verification.
