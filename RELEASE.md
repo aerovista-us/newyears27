@@ -7,9 +7,9 @@ The public GitHub Pages experience is static. No listener file uploads, API cred
 Place authorized final MP3 recordings in the repository root, using these exact names:
 - Last Boot of 2026.mp3
 - Look What We Built.mp3
-- Beautiful Malfunction.mp3
+- BEAUTIFUL MALFUNCTION.mp3
 - No Permission to Dream.mp3
-- 11 59.mp3
+- Eleven Fifty Nine.mp3
 - Midnight Reboot.mp3
 - 27 Dot Exe.mp3
 - See You on the Other Side.mp3
