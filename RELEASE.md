@@ -39,3 +39,8 @@ The PRODUCTS array in index.html is a presentation catalog, not a payment proces
 - The favicon suite and 1200 × 630 social preview are published under `branding/`.
 - Radio countdown assets remain separate from album playback.
 - Repository asset checks and JavaScript parse checks passed; actual browser playback and social platform cache behavior require live verification.
+
+## Background listening and lock-screen playback
+- Audible output stays on the native HTML audio element; the visualizer observes a separate captured stream only when supported and visible. Unsupported browsers retain native playback with a non-reactive visual display. Canvas/analysis pauses in the background without calling audio.pause().
+- Media Session metadata, playback controls, track navigation and seeking are registered when supported. Audio Session declares playback when available. Last played track and position are saved locally; reload requires user playback activation.
+- Physical-device release checks: Android Chrome and iPhone Safari, start playback, lock screen for at least 60 seconds, switch apps, use lock-screen play/pause/skip, allow a track boundary while locked, return to player, and reload/resume. OS interruptions, tab closure, forced browser suspension, and battery restrictions cannot be overridden by a web page. Do not call these tests passed without device evidence.
