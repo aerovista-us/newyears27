@@ -1,6 +1,6 @@
 'use strict';
 // Shell and chapter art are cached separately from explicitly saved recordings. Unsaved audio and checkout remain network requests.
-const CACHE='echoverse-newyears27-shell-v3-2';
+const CACHE='echoverse-newyears27-shell-v3-3';
 const root=new URL('./',self.registration.scope);
 const DOWNLOAD_CACHE='echoverse-newyears27-recordings-v1';
 const recordings=new Set(["LAST BOOT OF 2026.mp3","Where the Pavement Ends.mp3","BEAUTIFUL MALFUNCTION.mp3","NO PERMISSION TO DREAM.mp3","Eleven Fifty Nine.mp3","Midnight Reboot.mp3","27 Dot Exe.mp3","See You on the Other Side.mp3","Let the Whole World Echo (2).mp3"].map(file=>new URL(encodeURIComponent(file),root).pathname));
@@ -24,7 +24,7 @@ async function savedRecording(req,url){
  return new Response(blob.slice(start,end+1,'audio/mpeg'),{status:206,headers});
 }
 
-const core=['./','index.html','pwa.js','manifest.webmanifest','branding/favicon.svg','branding/favicon.ico','branding/favicon-32.png','branding/favicon-180.png','branding/favicon-192.png','branding/favicon-512.png','branding/app-maskable.svg','midnightreboot26.png'];
+const core=['./','index.html','pwa.js','usage.js','manifest.webmanifest','branding/favicon.svg','branding/favicon.ico','branding/favicon-32.png','branding/favicon-180.png','branding/favicon-192.png','branding/favicon-512.png','branding/app-maskable.svg','midnightreboot26.png'];
 // Chapter art is cached only when requested; never prefetch audio or artwork collections.
 const art=["lastbootof26.png","wherethepavementends.png","beautifulmalfuction.png","permissiontodream.png","1159.png","midnightreboot.png","2027.exe.png","seeyouontheotherside.png","file_000000004e2892a7a406a865e89c9980.png"];
 const cacheable=new Set([...core,...art].map(path=>new URL(path,root).pathname));
